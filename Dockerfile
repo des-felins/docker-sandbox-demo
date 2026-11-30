@@ -1,4 +1,4 @@
-FROM bellsoft/hardened-liberica-runtime-container:jdk-25-musl AS builder
+FROM dhi.io/eclipse-temurin:25-jdk-alpine-dev@sha256:b26a12a08cbfac4163dfc8975117d2c0c934cd134bdf3c6f9d3d6fabca5c14b9 AS builder
 WORKDIR /workspace
 
 COPY pom.xml mvnw ./
@@ -16,7 +16,7 @@ RUN mkdir -p /workspace/extracted \
        --layers \
        --destination /workspace/extracted
 
-FROM bellsoft/hardened-liberica-runtime-container:jre-25-nonroot-musl
+FROM dhi.io/eclipse-temurin:25-alpine@sha256:ac4532028c964814ac5835e7880a9d3f63ebf9089d0ab6ba238276ca5fcf0c9e
 
 WORKDIR /application
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Container smoke test for code-with-bellsoft/spring-4-upgrade-demo.
+"""Container smoke test for the Docker Sandboxes demo.
 
 Requires Python 3.9+ and a locally accessible Docker Engine.
 Uses only the Python standard library (no requests, pytest, or curl).

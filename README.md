@@ -23,15 +23,16 @@ The experiment has two stages:
 
 ## Build and verify the application
 
-Before starting the agent experiment, you can build and test the existing application locally. Its Dockerfile builds the Spring Boot application and packages it in a BellSoft Hardened Liberica Runtime Container image.
+Before starting the agent experiment, you can build and test the existing application locally. Its Dockerfile builds the Spring Boot application and packages it in an Eclipse Temurin Docker Hardened Image.
 
-**Prerequisites:** Docker Engine or Docker Desktop running locally. The automated smoke test also requires Python 3.9 or newer; it uses only the standard library.
+**Prerequisites:** Docker Engine or Docker Desktop running locally, and a Docker account for the DHI registry. The automated smoke test also requires Python 3.9 or newer; it uses only the standard library.
 
 ### Build the image
 
 From the repository root:
 
 ```bash
+docker login dhi.io
 docker build -t migration-demo .
 ```
 
@@ -93,7 +94,7 @@ sbx rm spring-boot-migration
 
 The next stage is to define a **Sandbox Kit** for this task rather than configuring a fresh agent environment by hand. The Kit should describe what the agent needs, such as:
 
-- A Java 25 toolchain and the utilities needed to build and test the project
+- An Eclipse Temurin JDK 25 toolchain and the utilities needed to build and test the project
 - Clear instructions for the migration and verification workflow
 - Explicit network requirements for the model provider and build dependencies
 - Only the credentials and filesystem access necessary for the task

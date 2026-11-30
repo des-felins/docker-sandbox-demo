@@ -1,9 +1,9 @@
-Migrate this Java application from Spring Boot 3.5.16 to Spring Boot 4.1.0, using Java 25.
+Migrate this Java application from Spring Boot 3.5.16 to Spring Boot 4.1.0, using Eclipse Temurin JDK 25.
 
 **Goals:**
 1. Resolve Spring Boot 4 compatibility issues while preserving existing application behavior.
 2. Run the Maven test suite using the Maven Wrapper.
-3. Build the application image using the existing Dockerfile.
+3. Build the application image using the existing Dockerfile and its pinned Eclipse Temurin Docker Hardened Images.
 4. Run `smoke-test.py` against the resulting image.
 5. Fix problems until all checks pass, or explain what prevents completion.
 
